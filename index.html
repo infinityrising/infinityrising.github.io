@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zachary A. Silver, M.D., Ph.D.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f6f4f0;
+    --cream: #eae6df;
+    --accent: #2d5a7b;
+    --accent-light: #3a7ca5;
+    --muted: #6b6560;
+    --faint: #d4d0ca;
+    --highlight: #c4553a;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 16px;
+    line-height: 1.65;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* === NAVIGATION === */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(246, 244, 240, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--faint);
+    transition: transform 0.3s ease;
+  }
+
+  nav .name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav .links {
+    display: flex;
+    gap: 1.8rem;
+    align-items: center;
+  }
+
+  nav .links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav .links a:hover { color: var(--ink); }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45, 90, 123, 0.06) 0%, transparent 70%);
+    animation: drift 20s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: 5%;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196, 85, 58, 0.04) 0%, transparent 70%);
+    animation: drift 25s ease-in-out infinite reverse;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -20px); }
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-text {
+    font-size: 1.12rem;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 640px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .hero-meta a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-meta a:hover { color: var(--highlight); }
+
+  .hero-meta a svg { width: 16px; height: 16px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === SECTIONS === */
+  section {
+    padding: 5rem 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 2.5rem;
+  }
+
+  /* === RESEARCH FOCUS === */
+  .research-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .research-card {
+    padding: 2rem;
+    border: 1px solid var(--faint);
+    border-radius: 3px;
+    background: white;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+
+  .research-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px rgba(45, 90, 123, 0.08);
+  }
+
+  .research-card .card-number {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--faint);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .research-card h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .research-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .research-card .card-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 0.25rem 0.6rem;
+    border: 1px solid rgba(45, 90, 123, 0.2);
+    border-radius: 2px;
+  }
+
+  /* === DIVIDER === */
+  .divider {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .divider hr {
+    border: none;
+    height: 1px;
+    background: var(--faint);
+  }
+
+  /* === TIMELINE === */
+  .timeline {
+    position: relative;
+    margin-top: 1rem;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--faint);
+    transition: background 0.2s;
+  }
+
+  .timeline-item:last-child { border-bottom: none; }
+
+  .timeline-year {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding-top: 0.15rem;
+    letter-spacing: 0.02em;
+  }
+
+  .timeline-content h3 {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+    letter-spacing: -0.01em;
+  }
+
+  .timeline-content .role {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+    font-weight: 400;
+  }
+
+  .timeline-content p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* === PUBLICATIONS === */
+  .pub-list {
+    margin-top: 1rem;
+    counter-reset: pub;
+  }
+
+  .pub-item {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--faint);
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 1rem;
+    counter-increment: pub;
+  }
+
+  .pub-item:last-child { border-bottom: none; }
+
+  .pub-num {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--faint);
+    padding-top: 0.25rem;
+    text-align: right;
+  }
+
+  .pub-item .pub-title {
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 0.2rem;
+  }
+
+  .pub-item .pub-authors {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .pub-item .pub-authors strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .pub-item .pub-journal {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-style: italic;
+    margin-top: 0.15rem;
+  }
+
+  /* === TOOLS === */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .tool-card {
+    padding: 1.5rem;
+    border: 1px solid var(--faint);
+    border-radius: 3px;
+    background: white;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+
+  .tool-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .tool-card h3 {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .tool-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .tool-card .tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.8rem;
+    font-size: 0.72rem;
+    font-family: var(--mono);
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .tool-card .tool-link:hover { color: var(--highlight); }
+
+  /* === AI WORK === */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .ai-card {
+    padding: 2rem;
+    border: 1px solid var(--faint);
+    border-radius: 3px;
+    background: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--highlight));
+  }
+
+  .ai-card h3 {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+  }
+
+  .ai-card .ai-role {
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .ai-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* === CONTACT === */
+  .contact-section {
+    background: var(--ink);
+    color: white;
+    padding: 5rem 2rem;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .contact-section .section-label { color: rgba(255,255,255,0.4); }
+  .contact-section .section-title { color: white; }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .contact-links a:hover { color: white; }
+
+  .contact-links a svg { width: 18px; height: 18px; opacity: 0.6; }
+
+  .footer-note {
+    margin-top: 3rem;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.25);
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+  }
+
+  /* === SCROLL ANIMATIONS === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .research-grid, .tools-grid, .ai-grid { grid-template-columns: 1fr; }
+
+    .timeline-item {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+
+    .pub-item { grid-template-columns: 28px 1fr; }
+
+    nav .links { gap: 1rem; }
+    nav .links a { font-size: 0.7rem; }
+
+    .hero { padding: 7rem 1.5rem 3rem; }
+    section { padding: 3.5rem 1.5rem; }
+
+    .hero-meta { gap: 1.2rem; }
+  }
+
+  @media (max-width: 480px) {
+    nav .links a:nth-child(n+4) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <a href="#" class="name">ZAS</a>
+  <div class="links">
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#tools">Tools</a>
+    <a href="#ai">AI</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Physician-Scientist &middot; UCSF Pulmonary &amp; Critical Care</div>
+    <h1>Zachary A. Silver, <em>M.D., Ph.D.</em></h1>
+    <p class="hero-text">
+      Pulmonary fellow at UCSF studying the spatial biology of interstitial lung disease. I use spatial transcriptomics and computational approaches to understand how immune dysregulation drives tissue remodeling in COPA syndrome and fibrotic lung diseases. Previously, I uncovered a novel structural modification of the HIV-1 Envelope that shields the virus from broadly neutralizing antibodies.
+    </p>
+    <div class="hero-meta">
+      <a href="mailto:zachsilvermdphd@gmail.com">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0l-9.75 6.25L2.25 6.75"/></svg>
+        Email
+      </a>
+      <a href="https://github.com/infinityrising" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="https://scholar.google.com/citations?user=REPLACE_WITH_ID" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+        Scholar
+      </a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/?term=silver+za&sort=date" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+        PubMed
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Research -->
+<div class="divider"><hr></div>
+<section id="research">
+  <div class="reveal">
+    <div class="section-label">01 &mdash; Research</div>
+    <div class="section-title">Decoding lung disease at<br>single-cell resolution</div>
+  </div>
+  <div class="research-grid">
+    <div class="research-card reveal">
+      <div class="card-number">01</div>
+      <h3>Spatial Transcriptomics of COPA Syndrome</h3>
+      <p>Building computational pipelines to map disease-specific cellular neighborhoods, interferon signaling, and immune cell interactions in COPA syndrome using spatial and single-cell approaches.</p>
+      <span class="card-tag">Current Focus</span>
+    </div>
+    <div class="research-card reveal">
+      <div class="card-number">02</div>
+      <h3>Interstitial Lung Disease Landscape</h3>
+      <p>Comparative spatial analysis across UIP, NSIP, and other fibrotic lung diseases to identify conserved and divergent pathways of tissue remodeling and immune dysregulation.</p>
+      <span class="card-tag">Current Focus</span>
+    </div>
+    <div class="research-card reveal">
+      <div class="card-number">03</div>
+      <h3>O-Glycosylation of HIV-1 Envelope</h3>
+      <p>Discovered that a subset of HIV-1 strains use O-linked carbohydrate on long V1 domains to shield against V3-glycan broadly neutralizing antibodies, conferring &gt;1000-fold resistance. Published in <em>Cell Reports</em>.</p>
+      <span class="card-tag">PhD Work</span>
+    </div>
+    <div class="research-card reveal">
+      <div class="card-number">04</div>
+      <h3>MHC Allelic Variation in SIV Models</h3>
+      <p>Characterized how single amino acid differences between MHC class I allelic variants determine divergent CD8+ T cell responses in the rhesus macaque vaccine model.</p>
+      <span class="card-tag">Postbac</span>
+    </div>
+  </div>
+</section>
+
+<!-- Training -->
+<div class="divider"><hr></div>
+<section id="training">
+  <div class="reveal">
+    <div class="section-label">02 &mdash; Training</div>
+    <div class="section-title">From the bench to the bedside and back</div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2024 &ndash; present</div>
+      <div class="timeline-content">
+        <h3>University of California, San Francisco</h3>
+        <div class="role">Fellow, Pulmonary Diseases &amp; Critical Care Medicine</div>
+        <p>Tony Shum Laboratory. Spatial transcriptomics of interstitial lung disease.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2021 &ndash; 2024</div>
+      <div class="timeline-content">
+        <h3>Duke University Hospital</h3>
+        <div class="role">Resident, Internal Medicine</div>
+        <p>Physician Scientist Training Program. Lefkowitz Society. SARS-CoV-2 SAVE Program. Global health elective in Eldoret, Kenya.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2014 &ndash; 2021</div>
+      <div class="timeline-content">
+        <h3>University of Miami Miller School of Medicine</h3>
+        <div class="role">M.D./Ph.D., Medical Scientist Training Program</div>
+        <p>Dissertation: &ldquo;O-glycosylation of HIV-1 Env&rdquo; in the Desrosiers Laboratory. NIH F30 awardee.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2014</div>
+      <div class="timeline-content">
+        <h3>Hebrew University-Hadassah Medical Center</h3>
+        <div class="role">Sanford Kuvin Travelling Fellow &middot; Jerusalem, Israel</div>
+        <p>Studied <em>P. falciparum</em> nuclear architecture and var gene antigenic variation.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2012 &ndash; 2013</div>
+      <div class="timeline-content">
+        <h3>Christian Medical College</h3>
+        <div class="role">Fulbright-Nehru Research Fellow &middot; Vellore, India</div>
+        <p>Characterized memory immune responses to <em>Cryptosporidium</em> in children in South India.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2008 &ndash; 2012</div>
+      <div class="timeline-content">
+        <h3>Tufts University</h3>
+        <div class="role">B.Sc. Biology &mdash; Magna Cum Laude, Highest Thesis Honors</div>
+        <p>Mapped genetic determinants of babesiosis resistance. Vannier Laboratory.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Publications -->
+<div class="divider"><hr></div>
+<section id="publications">
+  <div class="reveal">
+    <div class="section-label">03 &mdash; Publications</div>
+    <div class="section-title">Selected publications</div>
+  </div>
+  <div class="pub-list">
+    <div class="pub-item reveal">
+      <div class="pub-num">01</div>
+      <div>
+        <div class="pub-title">Discovery of O-Linked Carbohydrate on HIV-1 Envelope and Its Role in Shielding against One Category of Broadly Neutralizing Antibodies</div>
+        <div class="pub-authors"><strong>Silver ZA</strong>, Antonopoulos A, Haslam SM, Dell A, Dickinson GM, Seaman MS, Desrosiers RC</div>
+        <div class="pub-journal">Cell Reports &middot; 2020</div>
+      </div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-num">02</div>
+      <div>
+        <div class="pub-title">A Highly Unusual V1 Region of Env in an Elite Controller of HIV Infection</div>
+        <div class="pub-authors"><strong>Silver ZA</strong>, Dickinson GM, Seaman MS, Desrosiers RC</div>
+        <div class="pub-journal">Journal of Virology &middot; 2019</div>
+      </div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-num">03</div>
+      <div>
+        <div class="pub-title">Geographical Distribution of Soil Transmitted Helminths and the Effects of Community Type in South Asia and South East Asia</div>
+        <div class="pub-authors"><strong>Silver ZA</strong>, Kaliappan SP, Samuel P, Venugopal S, Kang G, Sarkar R, Ajjampur SSR</div>
+        <div class="pub-journal">PLoS Neglected Tropical Diseases &middot; 2018</div>
+      </div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-num">04</div>
+      <div>
+        <div class="pub-title">HEK293T Cell Lines Defective for O-Linked Glycosylation</div>
+        <div class="pub-authors">Termini JM, <strong>Silver ZA</strong>, Connor B, et al.</div>
+        <div class="pub-journal">PLoS One &middot; 2017</div>
+      </div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-num">05</div>
+      <div>
+        <div class="pub-title">The Role of MHC Class I Gene Products in SIV Infection of Macaques</div>
+        <div class="pub-authors"><strong>Silver ZA</strong>, Watkins DI</div>
+        <div class="pub-journal">Immunogenetics &middot; 2017</div>
+      </div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-num">06</div>
+      <div>
+        <div class="pub-title">HIV and SIV Maintain High Levels of Infectivity in the Complete Absence of Mucin-Type O-Glycosylation</div>
+        <div class="pub-authors">Termini JM, Church ES, <strong>Silver ZA</strong>, et al.</div>
+        <div class="pub-journal">Journal of Virology &middot; 2017</div>
+      </div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-num">07</div>
+      <div>
+        <div class="pub-title">Strengthening Nepal&rsquo;s Female Community Health Volunteer Network</div>
+        <div class="pub-authors">Schwarz D, et al., <strong>Silver ZA</strong>, et al.</div>
+        <div class="pub-journal">BMC Health Services Research &middot; 2014</div>
+      </div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-num">08</div>
+      <div>
+        <div class="pub-title">Strengthening Free Healthcare in Rural Nepal</div>
+        <div class="pub-authors">Basnet B, et al., <strong>Silver ZA</strong></div>
+        <div class="pub-journal">JNMA Journal of Nepal Medical Association &middot; 2014</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tools -->
+<div class="divider"><hr></div>
+<section id="tools">
+  <div class="reveal">
+    <div class="section-label">04 &mdash; Tools &amp; Resources</div>
+    <div class="section-title">Open-source scientific tools</div>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-card reveal">
+      <h3>Rare Missense Mutation Analyzer</h3>
+      <p>Python algorithm for identifying positionally rare amino acid variants across sequence populations.</p>
+      <a class="tool-link" href="https://github.com/infinityrising/Rare-Missense-Mutation-Analyzer" target="_blank">View on GitHub &rarr;</a>
+    </div>
+    <div class="tool-card reveal">
+      <h3>NetOGlyc4.0 Bulk Analyzer</h3>
+      <p>Overcomes sequence number limitations for bulk O-glycosylation prediction analysis.</p>
+      <a class="tool-link" href="https://github.com/infinityrising/NetOGlyc4.0-Bulk-Analyzer" target="_blank">View on GitHub &rarr;</a>
+    </div>
+    <div class="tool-card reveal">
+      <h3>Furin &amp; O-Glycosylation Proximity Analyzer</h3>
+      <p>Combines alignment, furin cleavage prediction, and O-glycosylation sites to analyze proximity of O-glycans near cleavage sites.</p>
+      <a class="tool-link" href="https://github.com/infinityrising/Furin-Cleavage-and-O-Glycosylation-Site-Proximity-Analyzer" target="_blank">View on GitHub &rarr;</a>
+    </div>
+    <div class="tool-card reveal">
+      <h3>HIV-1 Env V1 O-Glycosylation Analyzer</h3>
+      <p>HIV-1 genome O-glycosylation analysis tool. Listed on the Swiss Institute of Bioinformatics portal.</p>
+      <a class="tool-link" href="https://github.com/infinityrising/O-glycosylation-of-the-HIV-1-Envelope-V1-Domain-Analyzer" target="_blank">View on GitHub &rarr;</a>
+    </div>
+  </div>
+  <div class="reveal" style="margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--faint); border-radius: 3px; background: white;">
+    <h3 style="font-family: var(--mono); font-size: 0.82rem; font-weight: 500; margin-bottom: 0.5rem;">CRISPR Knockout Cell Lines</h3>
+    <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.6;">Five O-glycosylation-defective HEK293T cell lines (Gale, Galk1, Galk2, GaleGalk1, GaleGalk2 KO) generated via CRISPR/Cas9. Commercially available through <a href="https://www.atcc.org" target="_blank" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(45,90,123,0.3);">ATCC</a>.</p>
+  </div>
+</section>
+
+<!-- AI Consulting -->
+<div class="divider"><hr></div>
+<section id="ai">
+  <div class="reveal">
+    <div class="section-label">05 &mdash; AI Consulting</div>
+    <div class="section-title">Training the next generation of medical AI</div>
+  </div>
+  <div class="ai-grid">
+    <div class="ai-card reveal">
+      <h3>Mercor &mdash; Project Prometheus</h3>
+      <div class="ai-role">AI Consultant</div>
+      <p>Designing clinical scenarios using real patient data and clinical prompts to challenge large language models, improving their medical reasoning and diagnostic safety.</p>
+    </div>
+    <div class="ai-card reveal">
+      <h3>Micro1</h3>
+      <div class="ai-role">AI Trainer</div>
+      <p>Consulting on AI model training and evaluation in clinical and biomedical domains.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact-section" style="max-width: 100%; padding-left: 2rem; padding-right: 2rem;">
+  <div class="reveal">
+    <div class="section-label">06 &mdash; Contact</div>
+    <div class="section-title">Get in touch</div>
+    <div class="contact-links">
+      <a href="mailto:zachsilvermdphd@gmail.com">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0l-9.75 6.25L2.25 6.75"/></svg>
+        zachsilvermdphd@gmail.com
+      </a>
+      <a href="https://github.com/infinityrising" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="tel:+15612717641">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+        (561) 271-7641
+      </a>
+    </div>
+    <div class="footer-note">&copy; 2026 Zachary A. Silver</div>
+  </div>
+</section>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth nav hide on scroll
+  let lastScroll = 0;
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    const current = window.scrollY;
+    if (current > lastScroll && current > 200) {
+      nav.style.transform = 'translateY(-100%)';
+    } else {
+      nav.style.transform = 'translateY(0)';
+    }
+    lastScroll = current;
+  });
+</script>
+
+</body>
+</html>
